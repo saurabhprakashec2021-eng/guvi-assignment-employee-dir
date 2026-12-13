@@ -1,0 +1,12 @@
+{
+"name": "employee-directory",
+"version": "1.0.0",
+"description": "Employee Directory web application for Git and AWS EC2 deployment",
+"main": "app.js",
+"scripts": {
+"start": "node app.js"
+},
+"dependencies": {
+"express": "^4.21.0"
+}
+}
