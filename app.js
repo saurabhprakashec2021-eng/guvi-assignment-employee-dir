@@ -3,6 +3,9 @@ const express = require('express');
 const app = express();
 const HOST = process.env.HOST || '127.0.0.1';
 const PORT = process.env.PORT || 3000;
+const APP_NAME = 'Employee Directory';
+const APP_VERSION = process.env.APP_VERSION || '1.0.0';
+
 
 // Parse HTML form submissions and JSON payloads
 app.use(express.urlencoded({ extended: true }));
@@ -102,6 +105,14 @@ app.post('/employees', (req, res) => {
   });
 
   return res.redirect('/');
+});
+
+app.get('/health', (req, res) => {
+  res.status(200).json({
+    status: 'ok',
+    app: APP_NAME,
+    version: APP_VERSION
+  });
 });
 
 app.listen(PORT, HOST, () => {
